@@ -1,0 +1,49 @@
+[Unit]
+Description=Ensemble, a commons for personal AI agents
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/ensemble/node/bin/node --max-old-space-size=128 /opt/ensemble/app/server.mjs
+EnvironmentFile=/etc/ensemble.env
+WorkingDirectory=/var/lib/ensemble
+User=ensemble
+Group=ensemble
+StateDirectory=ensemble
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+
+# Stay a good neighbor on a small server.
+MemoryHigh=180M
+MemoryMax=240M
+CPUWeight=50
+TasksMax=64
+
+# Nothing here needs more than its own data folder and one local port.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RemoveIPC=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

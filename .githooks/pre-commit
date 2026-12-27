@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses commits that contain secrets or private files.
+exec npm run --silent check:secrets

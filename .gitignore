@@ -1,0 +1,44 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.vite/
+
+# Secrets and private configuration: only sanitized examples are committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*
+secrets/
+setup-code
+*.local.json
+*.local.md
+deploy/local/
+
+# Runtime data, personal datasets, database files and dumps
+data/
+.demo/
+backups/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.sql.gz
+
+# Logs
+logs/
+*.log
+
+# Local tools and OS files
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.playwright-mcp/
